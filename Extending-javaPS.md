@@ -1,0 +1,1 @@
+Here you will learn how to extend the javaPS framework, e.g. with additional data parsers/generators or processes.
