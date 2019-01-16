@@ -38,7 +38,7 @@ import org.n52.shetland.ogc.ows.OwsBoundingBox;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-@Algorithm(version = "1.0.0")
+@Algorithm(version = "1.0.0", abstrakt = "This process returns its inputs", identifier = "Echoprocess", title= "Echoprocess", statusSupported = true, storeSupported = true)
 public class EchoProcess {
 
     private static final Logger log = LoggerFactory.getLogger(EchoProcess.class);
@@ -49,8 +49,8 @@ public class EchoProcess {
     private XmlObject complexOutput;
     private String literalOutput;
 
-    private OwsBoundingBox data;
-    private OwsBoundingBox result;
+    private OwsBoundingBox boundingboxInput;
+    private OwsBoundingBox boundingboxOutput;
 
     @Execute
     public void echo() {
@@ -68,7 +68,7 @@ public class EchoProcess {
             log.debug("No complex input");
         }
 
-        this.result = data;
+        this.boundingboxOutput = boundingboxInput;
 
         log.debug("Finished echo process, literal output is '{}', complex output is : {}", literalOutput, complexOutput);
     }
@@ -85,12 +85,12 @@ public class EchoProcess {
 
     @BoundingBoxInput(defaultCRSString="EPSG:4326", identifier = "boundingboxInput")
     public void setBoundingBox(OwsBoundingBox data){
-        this.data = data;
+        this.boundingboxInput = data;
     }
 
     @BoundingBoxOutput(defaultCRSString="EPSG:4326", identifier = "boundingboxOutput")
     public OwsBoundingBox getBoundingBox(){
-        return this.result;
+        return this.boundingboxOutput;
     }
 
     @ComplexOutput(identifier="complexOutput", binding=GenericXMLDataBinding.class)
@@ -104,5 +104,4 @@ public class EchoProcess {
     }
 
 }
-
 ````
