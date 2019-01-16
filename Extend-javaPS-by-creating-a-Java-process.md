@@ -23,12 +23,12 @@ The following are the supported parameters:
 * boolean storeSupported() default true; specifies, whether the results can be stored in the !WPS database
 * boolean statusSupported() default true; specifies, whether the status of the algorithm can be queried
 
-## The @LiteralDataInput annotation
+## The @LiteralInput annotation
 
 With this annotation you can specify literal inputs of your algorithm, e.g. Strings or integers:
 
 ````
-@LiteralDataInput(identifier="endCapStyle", abstrakt="CAP_ROUND = 1, CAP_FLAT = 2, CAP_SQUARE = 3", allowedValues={"1","2","3"}, defaultValue = ""+ BufferParameters.CAP_ROUND, minOccurs=0)
+@LiteralInput(identifier="endCapStyle", abstrakt="CAP_ROUND = 1, CAP_FLAT = 2, CAP_SQUARE = 3", allowedValues={"1","2","3"}, defaultValue = ""+ BufferParameters.CAP_ROUND, minOccurs=0)
 public void setEndCapStyle(int endCapStyle) {
  this.endCapStyle = endCapStyle;
 }
@@ -45,12 +45,12 @@ String identifier(); identifier of the input
 * String[] allowedValues() default {}; specifies the allowed values of this input
 * Class <? extends !LiteralType> binding() default !LiteralType.class; specifies the class of this input. The class must implement !LiteralType. If not specified, the class is resolved automatically
 
-## The @ComplexDataInput annotation
+## The @ComplexInput annotation
 
 With this annotation you can specify complex inputs of your algorithm, e.g. GeoTools !FeatureCollections or raster images:
 
 ````
-@ComplexDataInput(identifier = "data", binding = JTSGeometryBinding.class, minOccurs=1)
+@ComplexInput(identifier = "data", binding = JTSGeometryBinding.class, minOccurs=1)
 public void setData(Geometry data) {
 this.data = data;
 }
@@ -61,23 +61,23 @@ The parameters are basically the same as those of literal data, however, no defa
 int maximumMegaBytes() default 0; this can be specified to restrict the size of the complex data
 * Class <? extends !ComplexData> binding(); specifies the class of this input. if not specified. The class must implement !ComplexData<>.
 
-## The @ComplexDataOutput annotation
+## The @ComplexOutput annotation
 
 With this annotation, you can specify complex data outputs of your algorithm:
 
-@ComplexDataOutput(identifier = "result", binding = JTSGeometryBinding.class)
+@ComplexOutput(identifier = "result", binding = JTSGeometryBinding.class)
 public Geometry getResult() {
  return result;
 }
 
 The parameters are the same as those of complex input, however, maximum MB and min/max-occurs can not be specified.
 
-## The @LiteralDataOutput annotation
+## The @LiteralOutput annotation
 
 With this annotation, you can specify literal output of your algorithm:
 
 ````
-@LiteralDataOutput(identifier = "output")
+@LiteralOutput(identifier = "output")
 public String getOutput() {
  return this.output;
 }
