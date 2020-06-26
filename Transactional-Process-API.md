@@ -128,7 +128,7 @@ the response to the previous request will contain a Header with status 204 No Co
 - request for adding a process :
 
 ```
-POST <http://localhost:8080/rest/processes/org.n52.project.tb15.eopad.NdviCalculation> HTTP/1.1
+POST <http://localhost:8080/rest/processes> HTTP/1.1
 Content-Type: application/json
 ```
 
@@ -330,7 +330,7 @@ the response to the previous request will contain a Header with status 201 creat
 - request for Updating a process :
 
 ```
-POST <http://localhost:8080/rest/processes/org.n52.project.tb15.eopad.NdviCalculation> HTTP/1.1
+PUT <http://localhost:8080/rest/processes/org.n52.project.tb15.eopad.NdviCalculation> HTTP/1.1
 Content-Type: application/json
 ```
 
